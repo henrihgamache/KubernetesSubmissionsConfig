@@ -1,0 +1,4 @@
+# No Secrets in this repository, encrypted or not: they are applied by hand.
+*secret*.yaml
+key.json
+key.txt

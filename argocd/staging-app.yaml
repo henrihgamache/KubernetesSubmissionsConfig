@@ -1,0 +1,25 @@
+# Exercises 4.9 and 4.10: (4.10: this is the configuration repository)
+# ArgoCD keeps the namespace staging the same as environments/staging in the main
+# branch. The image tags there change only through the code repository's .github/workflows/project.yaml.
+#   kubectl apply -n argocd -f argocd/staging-app.yaml
+# The Secrets are applied by hand before the first sync (see NOTES).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: project-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/henrihgamache/KubernetesSubmissionsConfig
+    targetRevision: main
+    path: environments/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
