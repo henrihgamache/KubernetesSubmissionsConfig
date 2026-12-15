@@ -1,7 +1,7 @@
 # Exercise 4.9: the production environment, in the namespace production. ArgoCD applies it
 # (argocd/production-app.yaml). Only a pushed tag (like 4.9) gets new image tags here from
 # the code repository's .github/workflows/project.yaml.
-# - the broadcaster sends its messages to the chat service (MODE generic from the base)
+# - the broadcaster sends its messages to the chat service (MODE discord, set below)
 # - the database is backed up every day (manifests/todo_backend_backup)
 # - the page answers at http://localhost:8083 (Gateway port 8080, as in the base)
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -23,3 +23,10 @@ images:
 - name: PROJECT/TODO-REMINDER
   newName: ghcr.io/henrihgamache/todo-reminder
   newTag: 18955a13f4c9f46dcdca9d9f41ec134b1f2e0dfb
+patches:
+- patch: |-
+    - op: replace
+      path: /data/BROADCASTER_MODE
+      value: discord
+  target:
+    kind: ConfigMap
