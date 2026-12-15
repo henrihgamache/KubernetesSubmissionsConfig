@@ -28,13 +28,13 @@ patches:
 images:
 - name: PROJECT/TODO-APP
   newName: ghcr.io/henrihgamache/todo-app
-  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+  newTag: 272c92ef12c9d0b0ac5d2d8202da4b5f7bc010e3
 - name: PROJECT/TODO-BACKEND
   newName: ghcr.io/henrihgamache/todo-backend
-  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+  newTag: 272c92ef12c9d0b0ac5d2d8202da4b5f7bc010e3
 - name: PROJECT/TODO-BROADCASTER
   newName: ghcr.io/henrihgamache/todo-broadcaster
-  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+  newTag: 272c92ef12c9d0b0ac5d2d8202da4b5f7bc010e3
 - name: PROJECT/TODO-REMINDER
   newName: ghcr.io/henrihgamache/todo-reminder
-  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+  newTag: 272c92ef12c9d0b0ac5d2d8202da4b5f7bc010e3
