@@ -9,32 +9,32 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: staging
 resources:
-  - ../base
+- ../base
 patches:
-  - target:
-      kind: ConfigMap
-      name: todo-config
-    patch: |-
-      - op: replace
-        path: /data/BROADCASTER_MODE
-        value: log
-  - target:
-      kind: Gateway
-      name: todo-gateway
-    patch: |-
-      - op: replace
-        path: /spec/listeners/0/port
-        value: 8081
+- patch: |-
+    - op: replace
+      path: /data/BROADCASTER_MODE
+      value: log
+  target:
+    kind: ConfigMap
+    name: todo-config
+- patch: |-
+    - op: replace
+      path: /spec/listeners/0/port
+      value: 8081
+  target:
+    kind: Gateway
+    name: todo-gateway
 images:
-  - name: PROJECT/TODO-APP
-    newName: henrihgamache/todo-app
-    newTag: "4.5"
-  - name: PROJECT/TODO-BACKEND
-    newName: henrihgamache/todo-backend
-    newTag: "4.6"
-  - name: PROJECT/TODO-REMINDER
-    newName: henrihgamache/todo-reminder
-    newTag: "2.9"
-  - name: PROJECT/TODO-BROADCASTER
-    newName: henrihgamache/todo-broadcaster
-    newTag: "4.6"
+- name: PROJECT/TODO-APP
+  newName: ghcr.io/henrihgamache/todo-app
+  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+- name: PROJECT/TODO-BACKEND
+  newName: ghcr.io/henrihgamache/todo-backend
+  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+- name: PROJECT/TODO-BROADCASTER
+  newName: ghcr.io/henrihgamache/todo-broadcaster
+  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
+- name: PROJECT/TODO-REMINDER
+  newName: ghcr.io/henrihgamache/todo-reminder
+  newTag: bdef82586f994ad83c377d8946fd333e1a13ce6d
